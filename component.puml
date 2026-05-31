@@ -1,0 +1,50 @@
+@startuml 5613612e-727e-46d0-b09e-43fa09f4e812_Component
+skinparam component {
+  BackgroundColor #E8F4FD
+  BorderColor #1168BD
+  FontSize 12
+}
+skinparam package {
+  BackgroundColor #F0F8FF
+  BorderColor #1168BD
+}
+title Encender Family Tree — API Component Diagram
+
+package "Controllers (REST Layer)" {
+  [PersonController] as C1
+  [RelationshipController] as C2
+  [TreeController] as C3
+}
+
+package "Services (Business Logic)" {
+  [PersonService] as S1
+  [RelationshipService] as S2
+  [TreeService] as S3
+  [AuthService] as AuthS
+}
+
+package "Repositories (Data Access)" {
+  [PersonRepository] as R1
+  [RelationshipRepository] as R2
+}
+
+database "RDS PostgreSQL" as DB
+
+C1 --> AuthS
+C2 --> AuthS
+C3 --> AuthS
+
+C1 --> S1
+C2 --> S2
+C3 --> S3
+
+S1 --> R1
+S2 --> R2
+S2 --> R1
+S3 --> R1
+S3 --> R2
+
+R1 --> DB
+R2 --> DB
+
+@enduml
